@@ -1,2 +1,20 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 # Document-ODF
-InfiltratorOS ODF sample provider for the Document v1 ABI. Uses synthetic test data.
+
+This InfiltratorOS starter demonstrates the **Document v1** ABI for a future OpenDocument provider. It exports `infiltratr_document_provider_v1` from `build/sample-document-odf.so`. The calling program selects the provider and supplies the input bytes.
+
+**Sample only.** Real OpenDocument files are unsupported. This module advertises no filename extensions and has no install target.
+
+## Try the sample
+
+Run `make check` on Linux with GNU Make, binutils, coreutils, a C11 compiler and a C++20 compiler. The module has no runtime library dependencies. The C test program loads it and checks the returned function table.
+
+The sample record consists of the ASCII string `sample-document-odf`, one line feed and two data bytes. Each byte gives the grey level of a separate one-pixel page. The test uses bytes `20 e0` in hexadecimal. Opening a ninth simultaneous reader returns `INFILTRATR_FILE_LIMIT`. Closing a reader frees its slot. Unimplemented optional functions are null.
+
+## Format work
+
+Interpret OpenDocument content and styles, lay out the pages and render the selected page. Keep the sample identity until real files, invalid inputs and resource limits have been tested. Run `make clean` to remove the build outputs.
+
+The [published ABI](https://github.com/Infiltrator-Projects/Libraries/blob/6c8afb0a16d3aa74ee05d486f06afc63dd8b8ecf/docs/Provider-ABIs-v1.md) and headers come from Libraries 1.19.99. `make check` verifies the bundled headers against `CONTRACT.sha256` and audits the module's imports and exports.
+
+Licensed under [GPL-3.0-or-later](LICENSE).
