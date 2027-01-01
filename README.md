@@ -13,7 +13,7 @@ The test record consists of the ASCII string `document-odf`, one line feed and t
 
 ## Installation
 
-Choose either release asset. Both install one file at `/System/Resources/DataTypes/Documents/document-odf.so`. The Debian package manager tracks the module under `document-odf`. Removing it leaves other providers in place.
+Choose either release asset. Both install one file at `/System/Libraries/Documents/ODF.so`. The Debian package manager tracks the module under `document-odf`. Removing it leaves other providers in place.
 
 - For the prebuilt amd64 package, run `sudo dpkg --install ./document-odf_0.0.5_amd64.deb`.
 - For a local CPU build, run `bash ./document-odf-0.0.5-native-installer.run`. It fetches the exact public source commit, builds and tests the module, then installs a native package with the version suffix `+native1`. If build tools are missing, the installer lists them and stops.
@@ -25,6 +25,6 @@ Use `make release` from a clean, committed amd64 checkout to generate both files
 
 Interpret OpenDocument content and styles, lay out the pages and render the selected page. Run `make clean` to remove the temporary build outputs.
 
-The [published ABI](https://github.com/Infiltrator-Projects/Libraries/blob/6c8afb0a16d3aa74ee05d486f06afc63dd8b8ecf/docs/Provider-ABIs-v1.md) and headers come from Libraries 1.19.99. `make check` verifies the bundled headers against `CONTRACT.sha256` and audits the module's imports and exports.
+The [published ABI](https://github.com/Infiltrator-Projects/Libraries/blob/723228db177551da3464b5fcd445992bf20c74c9/docs/Provider-ABIs-v1.md) and headers come from Libraries 1.19.99. `make check` verifies the bundled headers against `CONTRACT.sha256` and audits the module's imports and exports.
 
 Licensed under [GPL-3.0-or-later](LICENSE).
