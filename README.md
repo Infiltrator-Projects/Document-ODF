@@ -1,19 +1,19 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 # Document-ODF
 
-This InfiltratorOS starter demonstrates the **Document v1** ABI for a future OpenDocument provider. It exports `infiltratr_document_provider_v1` from `build/sample-document-odf.so`. The calling program selects the provider and supplies the input bytes.
+This InfiltratorOS module exercises the **Document v1** ABI for a future OpenDocument provider. It exports `infiltratr_document_provider_v1` from `build/document-odf.so`. The calling program selects the provider and supplies the input bytes.
 
-**Sample only.** Real OpenDocument files are unsupported. This module advertises no filename extensions.
+**Test records only.** Real OpenDocument files are unsupported. This module advertises no filename extensions.
 
-## Try the sample
+## Check the interface
 
 Run `make check` on Linux with GNU Make, binutils, coreutils, a C11 compiler and a C++20 compiler. The module has no runtime library dependencies. The C test program loads it and checks the returned function table.
 
-The sample record consists of the ASCII string `sample-document-odf`, one line feed and two data bytes. Each byte gives the grey level of a separate one-pixel page. The test uses bytes `20 e0` in hexadecimal. Opening a ninth simultaneous reader returns `INFILTRATR_FILE_LIMIT`. Closing a reader frees its slot. Unimplemented optional functions are null.
+The test record consists of the ASCII string `document-odf`, one line feed and two data bytes. Each byte gives the grey level of a separate one-pixel page. The test uses bytes `20 e0` in hexadecimal. Opening a ninth simultaneous reader returns `INFILTRATR_FILE_LIMIT`. Closing a reader frees its slot. Unimplemented optional functions are null.
 
-## Install the sample
+## Installation
 
-Choose either release asset. Both install one file at `/System/Resources/DataTypes/Documents/sample-document-odf.so`. The Debian package manager tracks the module under `infiltrator-document-odf`. Removing it leaves other providers in place.
+Choose either release asset. Both install one file at `/System/Resources/DataTypes/Documents/document-odf.so`. The Debian package manager tracks the module under `infiltrator-document-odf`. Removing it leaves other providers in place.
 
 - For the prebuilt amd64 package, run `sudo dpkg --install ./infiltrator-document-odf_0.0.2_amd64.deb`.
 - For a local CPU build, run `bash ./document-odf-0.0.2-native-installer.run`. It fetches the exact public source commit, builds and tests the module, then installs a native package with the version suffix `+native1`. If build tools are missing, the installer requests them through APT.
@@ -23,7 +23,7 @@ Use `make release` from a clean, committed amd64 checkout to generate both files
 
 ## Format work
 
-Interpret OpenDocument content and styles, lay out the pages and render the selected page. Keep the sample identity until real files, invalid inputs and resource limits have been tested. Run `make clean` to remove the temporary build outputs.
+Interpret OpenDocument content and styles, lay out the pages and render the selected page. Run `make clean` to remove the temporary build outputs.
 
 The [published ABI](https://github.com/Infiltrator-Projects/Libraries/blob/6c8afb0a16d3aa74ee05d486f06afc63dd8b8ecf/docs/Provider-ABIs-v1.md) and headers come from Libraries 1.19.99. `make check` verifies the bundled headers against `CONTRACT.sha256` and audits the module's imports and exports.
 

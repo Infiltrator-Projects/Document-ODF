@@ -5,7 +5,7 @@ set -euo pipefail
 export LC_ALL=C
 cd "$(dirname "$0")/.."
 umask 022
-readonly repository='Document-ODF' module='sample-document-odf.so'
+readonly repository='Document-ODF' module='document-odf.so'
 readonly directory='/System/Resources/DataTypes/Documents'
 readonly package="infiltrator-document-odf"
 readonly common='6c8afb0a16d3aa74ee05d486f06afc63dd8b8ecf'
@@ -47,8 +47,8 @@ X-Infiltrator-Source-Revision: $revision
 X-Infiltrator-Common-Revision: $common
 X-Infiltrator-Native-Profile: $profile
 X-Infiltrator-Resource-SHA256: $sha
-Description: InfiltratorOS $repository sample for the Document v1 ABI
- Standalone example module. It recognises synthetic test records only.
+Description: InfiltratorOS $repository provider for the Document v1 ABI
+ This module accepts only test records. Real files are unsupported.
 CONTROL
 deb="${package}_${version}_${arch}.deb"
 dpkg-deb --root-owner-group -Zxz --build "$root" "$stage/$deb"

@@ -6,7 +6,7 @@ export LC_ALL=C
 cd "$(dirname "$0")/.."
 readonly pkg=infiltrator-document-odf version=$(<VERSION)
 readonly directory='/System/Resources/DataTypes/Documents'
-readonly target="$directory/sample-document-odf.so"
+readonly target="$directory/document-odf.so"
 portable="dist/${pkg}_${version}_amd64.deb"
 run="dist/document-odf-$version-native-installer.run"
 work=$(mktemp -d)
